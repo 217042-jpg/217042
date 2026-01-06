@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大秦帝國：秦朝歷史學習門戶</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            scroll-behavior: smooth;
+        }
+
+        .qin-gradient {
+            background: linear-gradient(135deg, #8b0000 0%, #4a0000 100%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .border-gold {
+            border-color: #d4af37;
+        }
+
+        .text-gold {
+            color: #d4af37;
+        }
+
+        .quiz-option:hover {
+            background-color: #2d2d2d;
+            border-color: #d4af37;
+        }
+
+        .correct {
+            background-color: #166534 !important;
+            border-color: #22c55e !important;
+        }
+
+        .wrong {
+            background-color: #991b1b !important;
+            border-color: #ef4444 !important;
+        }
+    </style>
+</head>
+<body class="bg-stone-900">
+
+    <!-- Header -->
+    <header class="qin-gradient py-12 px-4 text-center shadow-2xl border-b-4 border-gold">
+        <h1 class="text-5xl md:text-6xl font-black text-gold mb-4 tracking-widest">大秦帝國</h1>
+        <p class="text-xl text-stone-200 opacity-90">公元前 221 — 公元前 207 | 中國首個大一統王朝</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-stone-800 border-b border-stone-700 shadow-lg">
+        <div class="max-w-6xl mx-auto flex overflow-x-auto whitespace-nowrap px-4 py-2 space-x-2 md:justify-center">
+            <button onclick="showTab('emperors')" class="tab-btn px-4 py-2 text-gold border-b-2 border-gold font-bold" id="btn-emperors">歷代皇帝</button>
+            <button onclick="showTab('culture')" class="tab-btn px-4 py-2 text-stone-400 border-b-2 border-transparent hover:text-gold transition-all" id="btn-culture">文化標準化</button>
+            <button onclick="showTab('currency')" class="tab-btn px-4 py-2 text-stone-400 border-b-2 border-transparent hover:text-gold transition-all" id="btn-currency">幣制改革</button>
+            <button onclick="showTab('food')" class="tab-btn px-4 py-2 text-stone-400 border-b-2 border-transparent hover:text-gold transition-all" id="btn-food">秦人飲食</button>
+            <button onclick="showTab('quiz')" class="tab-btn px-6 py-2 bg-gold text-stone-900 font-bold rounded-full ml-4 hover:bg-yellow-500 transition-all" id="btn-quiz">知識挑戰</button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        
+        <!-- Tab: Emperors -->
+        <section id="emperors" class="tab-content active">
+            <h2 class="text-3xl font-bold mb-8 border-l-4 border-gold pl-4">秦朝歷代君主</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-stone-800 p-6 rounded-lg border border-stone-700 card-hover">
+                    <div class="text-xs text-gold font-bold mb-2 uppercase">前 221 — 前 210</div>
+                    <h3 class="text-2xl font-bold mb-4">秦始皇 贏政</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">首位完成統一霸業的君主，廢分封行郡縣，推行「書同文、車同軌」，對中國政治影響深遠。</p>
+                </div>
+                <div class="bg-stone-800 p-6 rounded-lg border border-stone-700 card-hover">
+                    <div class="text-xs text-stone-500 font-bold mb-2 uppercase">前 210 — 前 207</div>
+                    <h3 class="text-2xl font-bold mb-4">秦二世 胡亥</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">在趙高扶持下繼位。其統治期間賦稅繁重，法規嚴苛，最終引發全國性的陳勝、吳廣起義。</p>
+                </div>
+                <div class="bg-stone-800 p-6 rounded-lg border border-stone-700 card-hover">
+                    <div class="text-xs text-stone-500 font-bold mb-2 uppercase">前 207 (46天)</div>
+                    <h3 class="text-2xl font-bold mb-4">秦王子嬰</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">去除帝號稱「秦王」。殺掉權臣趙高意圖振作，惜大勢已去，最終向劉邦投降，秦朝正式滅亡。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Culture -->
+        <section id="culture" class="tab-content">
+            <h2 class="text-3xl font-bold mb-8 border-l-4 border-gold pl-4">文化與標準化：大一統的基石</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-gold mb-2">書同文：小篆與隸書</h3>
+                        <p class="text-stone-300">統一為「小篆」作為官方標準。同時基層官吏發展出更實用的「隸書」。</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gold mb-2">法家思想</h3>
+                        <p class="text-stone-300">主張「以法為教，以吏為師」。焚書坑儒旨在加強思想統治，嚴格禁止民間私學。</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gold mb-2">國家工程</h3>
+                        <p class="text-stone-300">修築馳道、靈渠、長城及秦始皇陵，展現了強大的中央集權動員能力。</p>
+                    </div>
+                </div>
+                <div class="bg-stone-800 rounded-xl flex items-center justify-center p-8 border border-stone-700">
+                    <div class="text-center">
+                        <div class="text-6xl font-serif text-gold mb-4">書同文</div>
+                        <p class="text-stone-500 tracking-widest uppercase text-sm">Universal Script</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Currency -->
+        <section id="currency" class="tab-content">
+            <h2 class="text-3xl font-bold mb-8 border-l-4 border-gold pl-4">幣制改革：天圓地方</h2>
+            <div class="flex flex-col md:flex-row gap-10 items-center">
+                <div class="w-full md:w-1/3 bg-stone-800 p-10 rounded-full aspect-square border-4 border-gold border-dashed flex items-center justify-center text-center">
+                    <div>
+                        <div class="text-4xl font-bold text-gold mb-2">秦半兩</div>
+                        <p class="text-sm">圓形方孔錢</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3 space-y-6">
+                    <div class="bg-stone-800 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-2">下幣：銅錢</h3>
+                        <p class="text-stone-300">統一為「半兩錢」，造型象徵「天圓地方」，影響後世兩千年的貨幣設計。</p>
+                    </div>
+                    <div class="bg-stone-800 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-2">上幣：黃金</h3>
+                        <p class="text-stone-300">單位為「鎰」，主要用於國家級賞賜與大額交易。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Food -->
+        <section id="food" class="tab-content">
+            <h2 class="text-3xl font-bold mb-8 border-l-4 border-gold pl-4">秦人飲食：古樸之味</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-stone-800 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4 text-gold">主食與肉類</h3>
+                    <p class="text-stone-300">以小米（粟）為主。肉類則以豬、雞、狗為主。特別注意：法律保護耕牛，私殺為重罪。</p>
+                </div>
+                <div class="bg-stone-800 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4 text-gold">烹飪技術</h3>
+                    <p class="text-stone-300">當時主要採「蒸、煮、烤」。尚未有炒菜與辣椒，辛味來自花椒與茱萸。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Quiz -->
+        <section id="quiz" class="tab-content">
+            <div class="max-w-2xl mx-auto">
+                <div id="quiz-start-screen" class="text-center p-12 bg-stone-800 rounded-2xl border border-gold">
+                    <h2 class="text-4xl font-black text-gold mb-6">秦朝知識挑戰賽</h2>
+                    <p class="text-stone-300 mb-8 text-lg">考考你對「大秦帝國」的了解程度！準備好開始測驗了嗎？</p>
+                    <button onclick="startQuiz()" class="bg-gold text-stone-900 px-10 py-4 rounded-full font-black text-xl hover:scale-105 transition-all">開始挑戰</button>
+                </div>
+
+                <div id="quiz-container" class="hidden bg-stone-800 p-8 rounded-2xl border border-stone-700 shadow-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <span id="quiz-progress" class="text-gold font-bold">問題 1 / 10</span>
+                        <span id="quiz-score-display" class="text-stone-400">目前分數：0</span>
+                    </div>
+                    <div class="h-2 w-full bg-stone-700 rounded-full mb-8">
+                        <div id="quiz-bar" class="h-2 bg-gold rounded-full transition-all" style="width: 10%;"></div>
+                    </div>
+                    <h3 id="quiz-question" class="text-2xl font-bold mb-8 leading-tight">載入中...</h3>
+                    <div id="quiz-options" class="space-y-4">
+                        <!-- Options injected via JS -->
+                    </div>
+                    <div id="quiz-feedback" class="mt-8 p-4 rounded-lg hidden text-center font-bold"></div>
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden mt-8 w-full py-4 bg-stone-700 text-white rounded-xl hover:bg-stone-600 transition-all font-bold">下一題</button>
+                </div>
+
+                <div id="quiz-result-screen" class="hidden text-center p-12 bg-stone-800 rounded-2xl border border-gold">
+                    <h2 class="text-4xl font-black text-gold mb-4">挑戰結束！</h2>
+                    <div class="text-6xl font-black mb-6" id="final-score">0 / 10</div>
+                    <p id="score-comment" class="text-xl text-stone-300 mb-8"></p>
+                    <button onclick="startQuiz()" class="bg-gold text-stone-900 px-10 py-4 rounded-full font-black text-xl hover:scale-105 transition-all">再試一次</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-800 py-10 text-center border-t border-stone-700 mt-20">
+        <p class="text-stone-500">大秦歷史學習網站 © 2025 | 歷史資料整理</p>
+    </footer>
+
+    <script>
+        // Tab Management
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-gold', 'border-gold', 'font-bold');
+                btn.classList.add('text-stone-400', 'border-transparent');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('text-gold', 'border-gold', 'font-bold');
+                activeBtn.classList.remove('text-stone-400', 'border-transparent');
+            }
+
+            if(tabId !== 'quiz') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Quiz Logic
+        const questions = [
+            { q: "秦朝統一後，官方規定的標準文字是什麼？", o: ["金文", "小篆", "大篆", "楷書"], a: 1 },
+            { q: "秦朝推行哪一家的思想作為治國核心？", o: ["儒家", "墨家", "道家", "法家"], a: 3 },
+            { q: "秦始皇統一幣制後，通行的圓形方孔錢稱為什麼？", o: ["五銖錢", "刀幣", "半兩錢", "布幣"], a: 2 },
+            { q: "秦朝在位時間最短，且去除帝號稱「王」的是誰？", o: ["胡亥", "贏政", "子嬰", "扶蘇"], a: 2 },
+            { q: "秦朝主要的烹飪方式不包括下列哪一項？", o: ["蒸", "煮", "烤", "炒"], a: 3 },
+            { q: "秦律中對於哪種動物的保護最為嚴格，私殺者重罪？", o: ["馬", "耕牛", "狗", "雞"], a: 1 },
+            { q: "秦朝統一幣制中的「上幣」是指什麼？", o: ["白銀", "絲綢", "黃金", "玉石"], a: 2 },
+            { q: "秦朝負責修築長城、抵禦匈奴的主要目的是？", o: ["發展旅遊", "展示國威", "國防防禦", "尋找長生不老藥"], a: 2 },
+            { q: "秦朝最普遍的糧食主食是什麼？", o: ["小米(粟)", "稻米", "小麥", "玉米"], a: 0 },
+            { q: "秦始皇為了加強思想控制，採取了什麼極端措施？", o: ["罷黜百家", "焚書坑儒", "推廣科舉", "大封功臣"], a: 1 }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let canAnswer = true;
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            canAnswer = true;
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            canAnswer = true;
+            const q = questions[currentQuestionIndex];
+            document.getElementById('quiz-progress').innerText = `問題 ${currentQuestionIndex + 1} / ${questions.length}`;
+            document.getElementById('quiz-bar').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+            document.getElementById('quiz-question').innerText = q.q;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            q.o.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-option w-full text-left p-4 rounded-xl border border-stone-600 transition-all font-medium";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, btn) {
+            if (!canAnswer) return;
+            canAnswer = false;
+
+            const correctIndex = questions[currentQuestionIndex].a;
+            const options = document.querySelectorAll('.quiz-option');
+            
+            if (selectedIndex === correctIndex) {
+                btn.classList.add('correct');
+                score++;
+                showFeedback(true);
+            } else {
+                btn.classList.add('wrong');
+                options[correctIndex].classList.add('correct');
+                showFeedback(false);
+            }
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function showFeedback(isCorrect) {
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden', 'bg-green-900', 'bg-red-900', 'text-green-200', 'text-red-200');
+            if (isCorrect) {
+                fb.innerText = "答對了！太厲害了。";
+                fb.classList.add('bg-green-900', 'text-green-200');
+            } else {
+                fb.innerText = "答錯了，再接再厲！";
+                fb.classList.add('bg-red-900', 'text-red-200');
+            }
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('quiz-score-display').innerText = `目前分數：${score}`;
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = `${score} / ${questions.length}`;
+            
+            let comment = "";
+            if (score === 10) comment = "完璧歸趙！你簡直是秦朝歷史專家！";
+            else if (score >= 7) comment = "名不虛傳！你對大秦帝國非常了解。";
+            else if (score >= 4) comment = "還有進步空間，多去閱讀各個標籤的內容吧！";
+            else comment = "別氣餒，秦朝雖然短暫但內容豐富，再讀一遍試試？";
+            
+            document.getElementById('score-comment').innerText = comment;
+        }
+    </script>
+</body>
+</html>
